@@ -1,0 +1,3 @@
+# This directory stores daily log files
+# Format: YYYY-MM-DD.md (e.g., 2026-03-19.md)
+# Today's and yesterday's logs are automatically loaded at session start

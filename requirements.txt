@@ -1,0 +1,23 @@
+# Memory Skill Requirements
+# OpenCLAW-inspired memory system
+
+# Core (optional - uses built-in sqlite3)
+# No external dependencies required for basic functionality
+
+# Optional: Vector search acceleration
+sqlite-vec>=0.1.0
+
+# Optional: YAML configuration
+pyyaml>=6.0
+
+# Optional: OpenAI embeddings
+openai>=1.0.0
+
+# Optional: Gemini embeddings
+google-generativeai>=0.3.0
+
+# Optional: Local embeddings
+llama-cpp-python>=0.2.0
+
+# Optional: HTTP client for Ollama
+requests>=2.31.0

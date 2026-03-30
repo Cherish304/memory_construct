@@ -1,0 +1,127 @@
+# Memory Skill Configuration
+# OpenCLAW-inspired memory system
+
+# Base directory for memory files
+# Default: ~/.claude/memory/
+memoryDir: ~/.claude/memory/
+
+# Database settings
+storage:
+  # Path to SQLite index (supports {memoryDir} token)
+  path: "{memoryDir}/index.db"
+  # Vector acceleration using sqlite-vec
+  vector:
+    enabled: true
+    # Extension path (auto-detected if null)
+    extensionPath: null
+    # Embedding dimension (depends on model)
+    dimension: 1536
+
+# Embedding provider configuration
+embedding:
+  # Provider: auto, openai, gemini, voyage, ollama, local
+  provider: auto
+  # Fallback provider if primary fails
+  fallback: openai
+  # Remote provider settings
+  remote:
+    # Custom base URL (for OpenAI-compatible endpoints)
+    baseUrl: null
+    # Custom headers
+    headers: {}
+    # Batch processing
+    batch:
+      enabled: false
+      concurrency: 2
+  # Local provider settings
+  local:
+    # Model path (GGUF or hf: URI)
+    modelPath: "hf:ggml-org/embeddinggemma-300m-qat-q8_0-GGUF/embeddinggemma-300m-qat-Q8_0.gguf"
+    # Cache directory
+    modelCacheDir: null
+
+# Search configuration
+search:
+  # Default result limit
+  defaultLimit: 5
+  # Maximum result limit
+  maxLimit: 20
+  # Character limit for snippet text
+  maxSnippetChars: 700
+  # Hybrid retrieval (vector + BM25)
+  hybrid:
+    enabled: true
+    # Vector search weight (0-1)
+    vectorWeight: 0.7
+    # BM25 keyword search weight (0-1)
+    textWeight: 0.3
+    # Candidate multiplier for retrieval pool
+    candidateMultiplier: 4
+  # MMR diversity re-ranking
+  mmr:
+    enabled: true
+    # Lambda: 0=max diversity, 1=max relevance
+    lambda: 0.7
+  # Temporal decay (recency boost)
+  temporalDecay:
+    enabled: true
+    # Half-life in days (score halves every N days)
+    halfLifeDays: 30
+
+# Memory file settings
+files:
+  # Daily log format
+  dailyFormat: "memory/{date}.md"  # {date} is YYYY-MM-DD
+  # Long-term memory files
+  longTerm:
+    - "MEMORY.md"
+    - "memory/preferences.md"
+    - "memory/decisions.md"
+    - "memory/learnings.md"
+    - "memory/projects.md"
+    - "memory/contacts.md"
+  # Extra paths to index (absolute or memoryDir-relative)
+  extraPaths: []
+  # Multimodal indexing (Gemini only)
+  multimodal:
+    enabled: false
+    modalities:
+      - image
+      - audio
+    maxFileBytes: 10000000
+
+# Indexing settings
+indexing:
+  # Chunk size (target ~400 tokens)
+  chunkSize: 400
+  # Chunk overlap (tokens)
+  chunkOverlap: 80
+  # Watch files for changes (debounced)
+  watch: true
+  # Watch debounce (ms)
+  watchDebounceMs: 1500
+  # Embedding cache
+  cache:
+    enabled: true
+    maxEntries: 50000
+
+# Session indexing (experimental)
+sessions:
+  enabled: false
+  # Delta thresholds for triggering sync
+  deltaBytes: 100000
+  deltaMessages: 50
+  # Retention (days)
+  retentionDays: 90
+
+# Citations in search results
+citations: auto  # auto | on | off
+
+# Write settings
+write:
+  # Auto-add timestamp to daily logs
+  timestamp: true
+  # Auto-format timestamps
+  timestampFormat: "%H:%M"
+  # Default tags
+  defaultTags: []
